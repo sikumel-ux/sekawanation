@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Icon PWA SEJIWA (Artistik)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: #013950;
+      color: #f3f6f5;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(210, 165, 110, 0.5);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
+    .preview { display: flex; gap: 12px; justify-content: center; align-items: end; margin: 20px 0; }
+    canvas { border-radius: 22%; background: #013950; box-shadow: 0 12px 24px rgba(0,0,0,0.35); }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      background: #d2a56e;
+      color: #013950;
+    }
+    button:hover { background: #d1d098; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="font-size:18px;margin:0;">SEJIWA PWA Icons</h1>
+    <p style="font-size:12px;color:#d1d098;margin:6px 0 0;">Kentongan • Tipografi Artistik</p>
+    <div class="preview">
+      <canvas id="c512" width="512" height="512" style="width:132px;height:132px;"></canvas>
+      <canvas id="c192" width="192" height="192" style="width:84px;height:84px;"></canvas>
+      <canvas id="c180" width="180" height="180" style="width:68px;height:68px;"></canvas>
+    </div>
+    <div class="btns">
+      <button onclick="dl('c180','apple-touch-icon.png')">apple-touch-icon.png</button>
+      <button onclick="dl('c192','icon-192.png')">icon-192.png</button>
+      <button onclick="dl('c512','icon-512.png')">icon-512.png</button>
+    </div>
+  </div>
+  <script>
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#013950"/>
+          <stop offset="60%" stop-color="#285d66"/>
+          <stop offset="100%" stop-color="#3b827e"/>
+        </linearGradient>
+        <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d1d098"/>
+          <stop offset="55%" stop-color="#d2a56e"/>
+          <stop offset="100%" stop-color="#b16253"/>
+        </linearGradient>
+        <linearGradient id="goldText" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff8e3"/>
+          <stop offset="50%" stop-color="#d1d098"/>
+          <stop offset="100%" stop-color="#d2a56e"/>
+        </linearGradient>
+        <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#012433" flood-opacity="0.65"/>
+        </filter>
+      </defs>
+      <rect width="512" height="512" rx="116" fill="url(#bgGrad)"/>
+      <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="#d1d098" stroke-opacity="0.32" stroke-width="2.5"/>
+      <rect x="30" y="30" width="452" height="452" rx="90" fill="none" stroke="#d2a56e" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 8"/>
+      <g transform="translate(256 168)">
+        <path d="M-92 -42c-16 24-16 62 0 86" fill="none" stroke="#d1d098" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/>
+        <path d="M92 -42c16 24 16 62 0 86" fill="none" stroke="#d1d098" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/>
+        <rect x="-46" y="-88" width="92" height="176" rx="46" fill="url(#woodGrad)"/>
+        <rect x="-38" y="-80" width="76" height="160" rx="38" fill="none" stroke="#013950" stroke-opacity="0.22" stroke-width="3"/>
+        <rect x="-48" y="-54" width="96" height="14" rx="7" fill="#013950" fill-opacity="0.55"/>
+        <rect x="-48" y="42" width="96" height="14" rx="7" fill="#013950" fill-opacity="0.55"/>
+        <rect x="-13" y="-34" width="26" height="68" rx="13" fill="#013950"/>
+        <circle cx="0" cy="-14" r="6" fill="#d1d098" opacity="0.55"/>
+        <g transform="rotate(-34)">
+          <rect x="-92" y="-7" width="184" height="14" rx="7" fill="#d1d098" stroke="#013950" stroke-opacity="0.3" stroke-width="2"/>
+          <circle cx="92" cy="0" r="14" fill="#b16253" stroke="#d1d098" stroke-width="3"/>
+        </g>
+      </g>
+      <g stroke="#d2a56e" stroke-opacity="0.7" stroke-width="2" fill="none">
+        <line x1="122" y1="296" x2="236" y2="296" stroke-linecap="round"/>
+        <polygon points="256,288 264,296 256,304 248,296" fill="#d1d098" stroke="none"/>
+        <line x1="276" y1="296" x2="390" y2="296" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#softShadow)">
+        <text x="256" y="366" text-anchor="middle" fill="url(#goldText)" font-family="Cinzel, 'Playfair Display', Georgia, serif" font-size="70" font-weight="800" letter-spacing="8">SEJIWA</text>
+        <text x="256" y="410" text-anchor="middle" fill="#f3f6f5" fill-opacity="0.95" font-family="'Playfair Display', Georgia, serif" font-size="26" font-style="italic" font-weight="600" letter-spacing="1.2">Sistem Jimpitan Warga</text>
+      </g>
+      <g stroke="#d1d098" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round">
+        <line x1="168" y1="436" x2="242" y2="436"/>
+        <circle cx="256" cy="436" r="3.5" fill="#b16253" stroke="none"/>
+        <line x1="270" y1="436" x2="344" y2="436"/>
+      </g>
+    </svg>`;
+
+    function drawAll() {
+      const img = new Image();
+      img.onload = () => {
+        ['c512', 'c192', 'c180'].forEach(id => {
+          const c = document.getElementById(id);
+          const ctx = c.getContext('2d');
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+        });
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawAll);
+    } else {
+      drawAll();
+    }
+
+    function dl(id, name) {
+      const a = document.createElement('a');
+      a.href = document.getElementById(id).toDataURL('image/png');
+      a.download = name;
+      a.click();
+    }
+  </script>
+</body>
+</html>
