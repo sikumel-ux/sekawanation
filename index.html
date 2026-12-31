@@ -3,194 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pemeliharaan Sistem</title>
+  <title>MAINTENANCE</title>
   <meta name="theme-color" content="#013950" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    html, body { font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
-    body {
-      background-color: #e6ecea;
-      background-image: radial-gradient(#9cb4b2 0.8px, transparent 0.8px);
-      background-size: 20px 20px;
-      -webkit-tap-highlight-color: transparent;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #013950 0%, #3b827e 100%);
+      color: #d2a56e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .phone-frame {
-      width: 100%; max-width: 440px; min-height: 100dvh;
-      box-shadow: 0 28px 60px -18px rgba(1, 57, 80, 0.34);
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
     }
-    @media (min-width: 520px) {
-      .phone-frame {
-        height: calc(100vh - 2rem); min-height: 680px; margin: 1rem auto;
-        border-radius: 2rem; border: 7px solid #013950; overflow: hidden;
-      }
+    h1 {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #d2a56e;
     }
-    .glass-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(209, 208, 152, 0.25) 55%, rgba(243, 246, 245, 0.92) 100%);
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      box-shadow:
-        0 18px 40px -18px rgba(1, 57, 80, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    footer {
+      padding: 20px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3b827e;
+      background: #013950;
+      width: 100%;
+      text-align: center;
     }
-    @keyframes pulseSlow {
-      0%, 100% { transform: scale(1); opacity: 0.95; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-    .animate-badge { animation: pulseSlow 2.6s ease-in-out infinite; }
   </style>
 </head>
-<body class="font-sans text-[#013950] antialiased flex items-center justify-center">
-  <div class="phone-frame bg-gradient-to-b from-[#013950] via-[#285d66] to-[#3b827e] flex flex-col justify-between relative overflow-hidden">
-    <!-- Header Batik -->
-    <div class="relative px-5 pt-6 pb-8 text-white overflow-hidden">
-      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <pattern id="maintBatik" width="64" height="64" patternUnits="userSpaceOnUse">
-            <circle cx="32" cy="32" r="21" fill="none" stroke="#d1d098" stroke-width="0.7" stroke-dasharray="3.5 2.5" />
-            <ellipse cx="16" cy="32" rx="12" ry="7" fill="none" stroke="#d2a56e" stroke-width="0.65" />
-            <ellipse cx="48" cy="32" rx="12" ry="7" fill="none" stroke="#d2a56e" stroke-width="0.65" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#maintBatik)" />
-      </svg>
-      <div class="relative flex items-center justify-between gap-2">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#d1d098]/20 text-[#d1d098] border border-[#d2a56e]/55">RT 04 Jogja</span>
-        <span id="modePill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#d2a56e]/25 text-[#d1d098] border border-[#d2a56e]/60 animate-badge">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#d2a56e]"></span>
-          <span id="modeLabel">Maintenance</span>
-        </span>
-      </div>
-      <div class="relative mt-4">
-        <p id="kickerText" class="text-[11px] font-bold uppercase tracking-widest text-[#d2a56e]">Pemeliharaan Terjadwal</p>
-        <h1 id="heroTitle" class="text-2xl font-extrabold tracking-tight mt-1 text-white">SEJIWA Sedang Dirapikan</h1>
-        <p id="heroSub" class="text-xs text-white/90 mt-1 leading-relaxed">
-          Sinkronisasi server dan pembaruan fitur sedang berjalan. Data warga &amp; catatan tetap aman.
-        </p>
-      </div>
-      <div class="relative mt-4 h-px w-full bg-gradient-to-r from-transparent via-[#d2a56e]/80 to-transparent"></div>
-    </div>
-
-    <!-- Glass Sheet -->
-    <main class="bg-[#f3f6f5] rounded-t-3xl px-5 pt-6 pb-7 flex-1 flex flex-col justify-between border-t border-[#d2a56e]/50">
-      <div class="glass-card rounded-3xl p-5 space-y-4">
-        <div class="flex items-start gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-[#013950]/10 border border-[#3b827e]/35 text-[#013950] flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
-            </svg>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-extrabold text-[#013950]">Status Layanan</h2>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#3b827e]/15 text-[#013950]">Sementara</span>
-            </div>
-            <p id="descText" class="text-xs text-slate-600 mt-1 leading-relaxed">
-              Silakan tunggu beberapa saat lalu coba muat ulang. Jika butuh catat darurat, cache lokal di perangkat tidak dihapus.
-            </p>
-          </div>
-        </div>
-
-        <!-- Progres -->
-        <div class="rounded-2xl bg-white/85 border border-[#d2a56e]/40 p-3.5 space-y-2">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="font-bold text-[#013950]">Progres Pembaruan</span>
-            <span id="progressLabel" class="font-extrabold text-[#3b827e]">70%</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
-            <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-[#013950] to-[#3b827e]" style="width: 70%;"></div>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
-            <span>Estimasi selesai</span>
-            <span id="etaText" class="font-bold text-[#013950]">Segera kembali</span>
-          </div>
-        </div>
-
-        <!-- Toggle cepat mode preview -->
-        <div class="grid grid-cols-2 gap-1.5 bg-white/70 p-1 rounded-2xl border border-slate-200/80 text-[11px] font-bold">
-          <button id="btnModeMaint" type="button" onclick="setMode('maintenance')" class="py-1.5 rounded-xl bg-[#013950] text-[#d1d098] transition">Maintenance</button>
-          <button id="btnModeBuild" type="button" onclick="setMode('construction')" class="py-1.5 rounded-xl text-[#013950] hover:bg-[#d1d098]/30 transition">Under Construction</button>
-        </div>
-
-        <!-- Aksi -->
-        <div class="space-y-2 pt-0.5">
-          <button type="button" onclick="location.reload()"
-            class="w-full py-3 rounded-xl bg-[#013950] hover:bg-[#3b827e] text-white text-xs font-extrabold shadow-md shadow-[#013950]/20 transition">
-            Cek Ulang Sekarang
-          </button>
-          <div class="grid grid-cols-2 gap-2">
-            <a href="./jimpitan.html"
-              class="py-2.5 rounded-xl bg-white border border-[#013950]/20 hover:bg-[#d1d098]/25 text-center text-xs font-bold text-[#013950] transition">
-              Halaman Ronda
-            </a>
-            <a href="./sejiwa-admin.html"
-              class="py-2.5 rounded-xl bg-white border border-[#d2a56e]/60 hover:bg-[#d1d098]/25 text-center text-xs font-bold text-[#013950] transition">
-              Portal Admin
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <footer class="pt-6 text-center text-[11px] text-slate-400">2027 © Sekawan | Powered by Caffeine</footer>
-    </main>
-  </div>
-
-  <script>
-    const MODES = {
-      maintenance: {
-        label: 'Maintenance',
-        kicker: 'Pemeliharaan Terjadwal',
-        title: 'SEJIWA Sedang Dirapikan',
-        sub: 'Sinkronisasi server dan pembaruan fitur sedang berjalan. Data warga & catatan tetap aman.',
-        desc: 'Silakan tunggu beberapa saat lalu coba muat ulang. Cache lokal di perangkat tetap aman.',
-        progress: '70%',
-        eta: 'Segera kembali',
-      },
-      construction: {
-        label: 'Under Construction',
-        kicker: 'Dalam Pengembangan',
-        title: 'Fitur Ini Sedang Dibangun',
-        sub: 'Halaman atau modul SEJIWA sedang dalam tahap pengerjaan untuk RT 04 Jogja.',
-        desc: 'Beberapa bagian masih disiapkan. Gunakan halaman Ronda atau Portal Admin untuk aktivitas harian.',
-        progress: '45%',
-        eta: 'Tahap rilis berikutnya',
-      },
-    };
-
-    function setMode(mode) {
-      const cfg = MODES[mode] || MODES.maintenance;
-      document.getElementById('modeLabel').textContent = cfg.label;
-      document.getElementById('kickerText').textContent = cfg.kicker;
-      document.getElementById('heroTitle').textContent = cfg.title;
-      document.getElementById('heroSub').textContent = cfg.sub;
-      document.getElementById('descText').textContent = cfg.desc;
-      document.getElementById('progressLabel').textContent = cfg.progress;
-      document.getElementById('progressBar').style.width = cfg.progress;
-      document.getElementById('etaText').textContent = cfg.eta;
-
-      const isMaint = mode !== 'construction';
-      document.getElementById('btnModeMaint').className = isMaint
-        ? 'py-1.5 rounded-xl bg-[#013950] text-[#d1d098] transition'
-        : 'py-1.5 rounded-xl text-[#013950] hover:bg-[#d1d098]/30 transition';
-      document.getElementById('btnModeBuild').className = !isMaint
-        ? 'py-1.5 rounded-xl bg-[#013950] text-[#d1d098] transition'
-        : 'py-1.5 rounded-xl text-[#013950] hover:bg-[#d1d098]/30 transition';
-    }
-
-    const params = new URLSearchParams(location.search);
-    setMode(params.get('mode') === 'construction' ? 'construction' : 'maintenance');
-  </script>
+<body>
+  <main>
+    <h1>MAINTENANCE</h1>
+  </main>
+  <footer>Copyright © Sekawan</footer>
 </body>
 </html>
